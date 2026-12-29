@@ -1,0 +1,9 @@
+target/
+datos/
+/hotel.properties
+*.jar
+.classpath
+.project
+.settings/
+.idea/
+*.iml

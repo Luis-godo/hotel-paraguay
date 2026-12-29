@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<persistence version="3.0"
+             xmlns="https://jakarta.ee/xml/ns/persistence"
+             xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+             xsi:schemaLocation="https://jakarta.ee/xml/ns/persistence https://jakarta.ee/xml/ns/persistence/persistence_3_0.xsd">
+
+    <!--
+        Unidad de persistencia del sistema.
+        La URL, usuario y clave NO se escriben aquí: se leen de "hotel.properties"
+        (ver py.hotelparaguay.config.Configuracion) y se pasan a Hibernate al iniciar.
+    -->
+    <persistence-unit name="HotelParaguayPU" transaction-type="RESOURCE_LOCAL">
+        <description>Sistema de Reservas - Hotel Paraguay</description>
+        <provider>org.hibernate.jpa.HibernatePersistenceProvider</provider>
+
+        <class>py.hotelparaguay.modelo.Cliente</class>
+        <class>py.hotelparaguay.modelo.Habitacion</class>
+        <class>py.hotelparaguay.modelo.Reserva</class>
+        <exclude-unlisted-classes>true</exclude-unlisted-classes>
+
+        <properties>
+            <!-- Crea / actualiza las tablas automáticamente a partir de las entidades -->
+            <property name="hibernate.hbm2ddl.auto" value="update"/>
+            <property name="hibernate.format_sql" value="true"/>
+        </properties>
+    </persistence-unit>
+</persistence>
